@@ -79,13 +79,13 @@ class Game:
 
         return actual
 
-    def _format_cards(self , cards):
+    def format_cards(self , cards):
         return [deckdata.extract.Screen(c) for c in cards]
 
     def show_cards(self):
-        print(f'{'='*50}\n\n내 카드 : {self._format_cards(self.player.hand)} , 현재 랭크 : {deckdata.SuitSuit(self.player.hand + self.community_cards)}')
+        print(f'{'='*50}\n\n내 카드 : {self.format_cards(self.player.hand)} , 현재 랭크 : {deckdata.SuitSuit(self.player.hand + self.community_cards)}')
 
-        print(f'\n커뮤니티 카드 :   {self._format_cards(self.community_cards)} \n\n {'='* 49}')
+        print(f'\n커뮤니티 카드 :   {self.format_cards(self.community_cards)} \n\n {'='* 49}')
               
     # 가져옴: 윤소혜 [12]번 셀
     def get_input(self, to_call, can_raise):
@@ -212,8 +212,8 @@ class Game:
             self.player_action.ResetRound()
             return
         
-        com_screen = self._format_cards(self.computer.hand)
-        dealer_screen = self._format_cards(self.community_cards)
+        com_screen = self.format_cards(self.computer.hand)
+        dealer_screen = self.format_cards(self.community_cards)
         if com_screen:
             try :
                 self.computer_action.winrate(com_screen,dealer_screen)
@@ -249,7 +249,7 @@ class Game:
               # 가져옴: 심규형 [7]번 셀
     def showdown(self):
         print('==쇼다운==')
-        print('컴퓨터의 카드는',self._format_cards(self.computer.hand))
+        print('컴퓨터의 카드는',self.format_cards(self.computer.hand))
         self.show_cards()
         self.player.Com=list(self.community_cards)
         self.computer.Com=list(self.community_cards)

@@ -1,8 +1,7 @@
 #파일:main.py
-import random
-import game
-import deckdata
-import action
+from pokergame import game
+from pokergame import deckdata
+from pokergame import action
 
 g = game.Game(max_rounds = 10)
 g.start()

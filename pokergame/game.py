@@ -208,7 +208,7 @@ class Game:
         self.money_to_player()
         
         if self.player_action.bet_money == 0 and self.player_action.computer_bet == 0:
-            print('컴퓨터초 체크했습니다.')
+            print('컴퓨터도 체크했습니다.')
             self.player_action.ResetRound()
             return
         

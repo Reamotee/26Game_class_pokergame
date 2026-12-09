@@ -127,14 +127,5 @@ class Player :
             return 'PLAYER'
         elif RankScore[PL] < RankScore[CO] :
             return 'COMPUTER'
-        else:
-            PLtop = max(((c-1) // 4 + 2) for c in (self.hand + self.Com))
-            COtop = max(((c-1) // 4 + 2) for c in (oppo.hand + oppo.Com))
-                        
-            if PLtop > COtop :
-                 return 'PLAYER'
-                        
-            elif PLtop < COtop :
-                 return 'COMPUTER'
-            else :
-                 return 'DRAW'
+        else:    
+            return 'DRAW'

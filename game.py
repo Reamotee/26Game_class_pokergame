@@ -344,9 +344,9 @@ class Game:
 
             lines.append(f'{number}판: {result} | 팟 {pot:,}원 | 상금 {award:,}원 | 현재 소지금 {balance:,}원')
             number += 1
-            report = "\n".join(lines)
-            print(report)
-            return report
+        report = "\n".join(lines)
+        print(report)
+        return report
 
     def save_result(self,report):
             with open('result.txt', 'a', encoding='utf-8') as f:

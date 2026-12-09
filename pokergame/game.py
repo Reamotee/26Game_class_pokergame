@@ -152,7 +152,7 @@ class Game:
                 print('잘못된 명령어입니다. 예) check, bet 10000, help')
               # 가져옴: 윤소혜 [13]번 셀
     def betting_round(self):
-        self._sync_money_to_action()
+        self.money_to_action()
 
         while True:
             to_call=max(0, self.player_action.computer_bet-self.player_action.bet_money)

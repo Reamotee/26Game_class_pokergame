@@ -340,7 +340,7 @@ class Game:
             result = data[0]
             pot = data[1]
             award = data[2]
-            balace = data[3]
+            balance = data[3]
 
             lines.append(f'{number}판: {result} | 팟 {pot:,}원 | 상금 {award:,}원 | 현재 소지금 {balance:,}원')
             number += 1

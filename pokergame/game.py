@@ -1,6 +1,6 @@
 #파일:game.py
-import action
-import deckdata
+from pokergame import action
+from pokergame import deckdata
 
 class Game:
     DECK=list(range(1,53))

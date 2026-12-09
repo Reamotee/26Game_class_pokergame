@@ -32,12 +32,12 @@ class Game:
         print(cls.HELP)
     
     
-    def _sync_money_to_player(self):
+    def money_to_player(self):
         self.player.money = self.player_action.player_money
         self.player.bet = self.player_action.bet_money
         self.pot = self.player_action.pot_money
 
-    def _sync_money_to_action(self):
+    def money_to_action(self):
         self.player_action.player_money = self.player.money
         self.player_action.bet_money = self.player.bet
         self.player_action.pot_money = self.pot
@@ -165,7 +165,7 @@ class Game:
             if cmd=='fold':
                 self.player_action.folded=True
                 print('플레이어가 폴드했습니다')
-                self._sync_money_to_player()
+                self.money_to_player()
                 return
 
             if cmd=='check':
@@ -205,7 +205,7 @@ class Game:
                 print(f'{pay_amt}원을 베팅했습니다.')
                 break
             
-        self._sync_money_to_player()
+        self.money_to_player()
         
         if self.player_action.bet_money == 0 and self.player_action.computer_bet == 0:
             print('컴퓨터초 체크했습니다.')
@@ -236,7 +236,7 @@ class Game:
                     return
                 if cmd == 'call':
                     self.player_action.Call()
-                    self._sync_money_to_player()
+                    self.money_to_player()
                     return
                 
         self.player_action.ResetRound()

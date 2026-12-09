@@ -290,13 +290,13 @@ class Game:
         self.pay(self.player,ante)
         self.pay(self.computer,ante)
 
-        for _ in range(2):
+        for i in range(2):
             self.player.PlusCardHand()
             self.computer.PlusCardHand()
 
         print(f'{self.round_count} / {self.max_rounds}판')
         for stage, count in (('프리플롭', 0), ('플롭',3), ('턴',1),('리버',1)):
-            for _ in range(count):
+            for i in range(count):
                 self.player.PlusCardCom()
                 self.community_cards.append(self.player.Com[-1])
                 self.computer.Com = list(self.community_cards)
